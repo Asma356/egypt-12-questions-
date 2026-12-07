@@ -21836,10 +21836,23 @@ Please change the parent <Route path="${parentPath}"> to <Route path="${parentPa
     if (!msg) return null;
     return /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("div", { className: "fun-motive-toast", role: "status", "aria-live": "polite", children: msg });
   }
+  function doScroll(toBottom) {
+    playSound("tap");
+    const targets = [document.getElementById("root"), document.scrollingElement, document.documentElement, document.body].filter(Boolean);
+    for (const el of targets) {
+      const topVal = toBottom ? el.scrollHeight : 0;
+      if (typeof el.scrollTo === "function") {
+        try { el.scrollTo({ top: topVal, behavior: "smooth" }); } catch (e) { el.scrollTop = topVal; }
+      } else {
+        el.scrollTop = topVal;
+      }
+    }
+    try { window.scrollTo({ top: toBottom ? document.body.scrollHeight : 0, behavior: "smooth" }); } catch (e) {}
+  }
   function ScrollArrows() {
     return /* @__PURE__ */ (0, import_jsx_runtime29.jsxs)("div", { className: "fun-scroll-arrows", "aria-label": "التنقل لأعلى وأسفل الصفحة", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { type: "button", className: "fun-scroll-btn", title: "العودة لأعلى الصفحة", "aria-label": "الصعود لأعلى الصفحة", onClick: () => { playSound("tap"); window.scrollTo({ top: 0, behavior: "smooth" }); }, children: "⬆" }),
-      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { type: "button", className: "fun-scroll-btn", title: "النزول لأسفل الصفحة", "aria-label": "النزول لأسفل الصفحة", onClick: () => { playSound("tap"); window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "smooth" }); }, children: "⬇" })
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { type: "button", className: "fun-scroll-btn", title: "العودة لأعلى الصفحة", "aria-label": "الصعود لأعلى الصفحة", onClick: () => doScroll(false), children: "⬆" }),
+      /* @__PURE__ */ (0, import_jsx_runtime29.jsx)("button", { type: "button", className: "fun-scroll-btn", title: "النزول لأسفل الصفحة", "aria-label": "النزول لأسفل الصفحة", onClick: () => doScroll(true), children: "⬇" })
     ] });
   }
 
